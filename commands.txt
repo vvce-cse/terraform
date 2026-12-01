@@ -1,0 +1,45 @@
+winget install Hashicorp.Terraform
+
+Initialize the working directory (downloads the Docker provider plugin):
+terraform init
+
+Preview the execution plan (dry run showing what will be created):
+terraform plan
+
+Provision the infrastructure:
+terraform apply -auto-approve
+
+Verification:
+
+Open http://localhost:8081 in a browser to see the live "Welcome to nginx!" page.
+
+Run docker ps and docker network ls in PowerShell to show both the container and vvce_iac_network were created automatically.
+
+Show the generated terraform.tfstate file in the folder, explaining how Terraform tracks the current state of infrastructure.
+
+In main.tf, change the external port from 8081 to 8082:
+main.tf, change the external port from 8081 to 8082:
+
+Terraform
+ports {
+  internal = 80
+  external = 8082
+}
+
+Run terraform plan and terraform apply -auto-approve.
+Point out to students: Terraform leaves vvce_iac_network and the image untouched (0 to add, 1 to change, 0 to destroy or recreates only the container) and moves the live server to http://localhost:8082.
+
+Step 4: Destroy Infrastructure (destroy)
+terraform destroy -auto-approve
+
+docker network ls
+
+Verification: Look for a row with vvce_iac_network under the NAME column and bridge under DRIVER (alongside Docker's default bridge, host, and none networks).
+
+2. Inspect the Network & Connected Containers
+To confirm that vvce-web-server is actually attached to vvce_iac_network and has been assigned an internal IP address:
+docker network inspect vvce_iac_network
+
+3. Verify via Terraform State (Optional)
+Inside your C:\terraform-lab folder, you can also show students how Terraform tracks the created network:
+terraform state list
